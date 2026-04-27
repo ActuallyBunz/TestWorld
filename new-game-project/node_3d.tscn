@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://mgp02mkor0at"]
+
+[ext_resource type="PackedScene" uid="uid://c201kqm66rjry" path="res://pause_menu.tscn" id="2_a0tk4"]
+[ext_resource type="Script" uid="uid://82l1c27xikiy" path="res://character_body_3d.gd" id="2_noarx"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_a202f"]
+
+[sub_resource type="Sky" id="Sky_noarx"]
+sky_material = SubResource("ProceduralSkyMaterial_a202f")
+
+[sub_resource type="Environment" id="Environment_a0tk4"]
+background_mode = 2
+sky = SubResource("Sky_noarx")
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_r3fl7"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_a202f"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_noarx"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_noarx"]
+
+[node name="Node3D" type="Node3D" unique_id=1694200981]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1343942603]
+environment = SubResource("Environment_a0tk4")
+camera_attributes = SubResource("CameraAttributesPractical_r3fl7")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="WorldEnvironment" unique_id=778668847]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/StaticBody3D" unique_id=2034096576]
+shape = SubResource("WorldBoundaryShape3D_a202f")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WorldEnvironment/StaticBody3D/CollisionShape3D" unique_id=185541150]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, -0.14733171, 0, 0)
+mesh = SubResource("PlaneMesh_noarx")
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="WorldEnvironment" unique_id=185862700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.062331676, 0)
+script = ExtResource("2_noarx")
+
+[node name="Head" type="Node3D" parent="WorldEnvironment/CharacterBody3D" unique_id=559092420]
+
+[node name="Camera3D" type="Camera3D" parent="WorldEnvironment/CharacterBody3D/Head" unique_id=2117324434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0144701, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/CharacterBody3D" unique_id=685499305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0144701, 0)
+shape = SubResource("CapsuleShape3D_noarx")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1701956728]
+
+[node name="PauseMenu" parent="CanvasLayer" unique_id=1903983665 instance=ExtResource("2_a0tk4")]

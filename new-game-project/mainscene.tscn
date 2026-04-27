@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://bvgn2ofcb603x"]
+
+[ext_resource type="Texture2D" uid="uid://bcq02gcmy8v3p" path="res://icon.svg" id="1_727gy"]
+[ext_resource type="Texture2D" uid="uid://cd5a4yh6onchi" path="res://image0 (3).png" id="2_nh33s"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_p7eag"]
+distance = -2.0
+
+[sub_resource type="GDScript" id="GDScript_7438f"]
+script/source = "extends CharacterBody2D
+
+
+const SPEED = 300.0
+const JUMP_VELOCITY = -475.0
+
+
+var Health_Points = 100
+
+func logWithBase(value, base): return log(value) / log(base)
+func _physics_process(delta: float) -> void:
+	# Add the gravity.
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+
+	# Handle jump.
+	if Input.is_action_just_pressed(\"ui_accept\") and is_on_floor():
+		velocity.y = JUMP_VELOCITY
+
+	# Get the input direction and handle the movement/deceleration.
+	# As good practice, you should replace UI actions with custom gameplay actions.
+	var direction := Input.get_axis(\"left\", \"right\")
+	if direction:
+		velocity.x = direction * SPEED
+	else:
+		velocity.x = move_toward(velocity.x, 0, logWithBase(SPEED / 2, 2))
+	move_and_slide()
+"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3fvij"]
+size = Vector2(43, 83)
+
+[node name="Node2D" type="Node2D" unique_id=527573418]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=235925828]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=884182870]
+position = Vector2(0, -1)
+shape = SubResource("WorldBoundaryShape2D_p7eag")
+
+[node name="Icon" type="Sprite2D" parent="StaticBody2D" unique_id=428034098]
+position = Vector2(-1.14441e-05, 65)
+scale = Vector2(8.98438, 1.01562)
+texture = ExtResource("1_727gy")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1899682757]
+script = SubResource("GDScript_7438f")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=288876270]
+position = Vector2(-6.5, -39.5)
+shape = SubResource("RectangleShape2D_3fvij")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D/CollisionShape2D" unique_id=199404468]
+position = Vector2(4.5, 4.5)
+scale = Vector2(0.254375, 0.262187)
+texture = ExtResource("2_nh33s")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="CharacterBody2D" unique_id=1576305565]
+remote_path = NodePath("..")
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D/RemoteTransform2D" unique_id=787443268]
+zoom = Vector2(1.035, 1.035)
+limit_smoothed = true
+position_smoothing_enabled = true
